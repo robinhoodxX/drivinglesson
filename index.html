@@ -85,13 +85,37 @@
 
 </head>
 
-<body>
+<body class="homepage">
   <div id="root">
     <!-- header background, icon -->
     <section class="headerimgsec" id="home">
+      <div class="header-info-bar" aria-label="Contact and availability information">
+        <div class="header-info-inner">
+          <a class="header-info-item header-phone" href="tel:+447746243128">
+            <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+            <span>+44 7746 243128</span>
+          </a>
+          <span class="header-info-item">
+            <i class="bi bi-clock-fill" aria-hidden="true"></i>
+            <span>Open daily, 8:00 AM - 8:00 PM</span>
+          </span>
+          <span class="header-info-item header-availability">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>Available today, <time id="availability-date"></time></span>
+          </span>
+          <a class="header-info-whatsapp" href="https://wa.me/447746243128?text=Hello!%20I%20would%20like%20to%20check%20driving%20lesson%20availability." target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <span>Message us</span>
+          </a>
+        </div>
+      </div>
       <!-- navbar -->
       <nav class="container" id="mainNavbar">
-        <h3 class="title"><a href="#home" class="titlea">Home</a></h3>
+        <h3 class="title">
+          <a href="#home" class="titlea">
+            <span><strong>GreenPass</strong><small>School of Motoring</small></span>
+          </a>
+        </h3>
         <div class="dropdown">
           <button class="dropbtn" aria-label="More options"><i class="bi bi-list"></i></button>
           <ul class="list">
@@ -105,10 +129,7 @@
               </button>
               <ul class="submenu-list">
                 <li>
-                  <a href="#packagea" class="submnc">Standard Lessons</a>
-                </li>
-                <li>
-                  <a href="#packageb" class="submnc">Advanced Lessons</a>
+                  <a href="components/pages/coursespage.html" class="submnc">All packages</a>
                 </li>
                 <li>
                   <a href="#package1" class="submnc">Package - 235£/5 hrs</a>
@@ -130,9 +151,17 @@
             <li class="item">
               <a href="components/pages/gallery.html" class="nav-link">Gallery</a>
             </li>
+            <li class="item">
+              <a href="components/pages/blog.html" class="nav-link">Driving Tips</a>
+            </li>
           </ul>
         </div>
+        <a class="nav-call" href="tel:+447746243128">
+          <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+          <span>Call now</span>
+        </a>
       </nav>
+      <!-- header icon and text -->
       <div class="headericon">
         <div class="headericonbg">
           <div class="headericontext">
@@ -171,8 +200,18 @@
         </div>
       </div>
       <div class="headerimg">
-        <img class="headerbkimg" src="components/assets/learntodrivecwide.webp"
-          alt="GreenPass driving school car lessons in Birmingham, UK" />
+        <div class="header-image-track" data-header-carousel aria-label="GreenPass driving school images">
+          <img class="headerbkimg is-active" src="components/assets/learntodrivecwide.webp"
+            alt="GreenPass driving school car lessons in Birmingham, UK" />
+          <img class="headerbkimg" src="components/assets/learntodrive.webp"
+            alt="Learner practising driving with an instructor" />
+          <img class="headerbkimg" src="components/assets/learntodriveb.webp"
+            alt="Driving lesson preparing a learner for their licence" />
+          <img class="headerbkimg" src="components/assets/learntodrivec.webp"
+            alt="Instructor helping a student build confident driving skills" />
+          <img class="headerbkimg" src="components/assets/learntodrived.webp"
+            alt="GreenPass intensive driving training" />
+        </div>
       </div>
       <div class="chatwithusterms">
         <a class="terms" href="./components/pages/tnc.html">
@@ -701,6 +740,81 @@
     <section id="packages">
       <div class="header">
         <h3 style="color: rgb(0, 185, 105)">Driving Courses</h3>
+        <div class="package-finder" id="package-finder">
+          <div class="package-finder-intro">
+            <span class="package-finder-eyebrow">Find your best fit</span>
+            <h2>Choose your learning route</h2>
+            <p>Answer two quick questions and we will show the package that best matches your goals.</p>
+          </div>
+          <div class="package-step" data-step="1">
+            <span class="package-step-label">Step 1 of 2</span>
+            <h3>How would you like to learn?</h3>
+            <div class="package-choice-grid">
+              <button class="package-choice" type="button" data-choice="standard">
+                <strong>Standard learning</strong>
+                <b>Perfect for Beginners</b>
+                <span>Suitable for beginners with no or minimal driving experience.</span>
+                <ul>
+                  <li>Taken weekly (1–2 hours per week)</li>
+                  <li>Flexible, but takes longer to build experience</li>
+                  <li>Average cost £32.50–£35 an hour (varies by location and instructor)</li>
+                  <li>First 3-hour beginner discount package: £75 only. See conditions</li>
+                </ul>
+              </button>
+              <button class="package-choice" type="button" data-choice="intensive">
+                <strong>Intensive learning</strong>
+                <b>Complete Learning Experience</b>
+                <span>The ultimate package with unlimited support, intensive training, and premium features for those who want the best preparation.</span>
+                <ul>
+                  <li>Suitable for partially trained pupils or learners with prior driving experience</li>
+                  <li>Taken weekly (2–3 lessons)</li>
+                  <li>Faster than standard lessons, but less intense</li>
+                  <li>£35/hour or 10-hour block: £325 (2-hour sessions only)</li>
+                </ul>
+              </button>
+            </div>
+          </div>
+          <div class="package-step" data-step="2" hidden>
+            <span class="package-step-label">Step 2 of 2</span>
+            <h3>What is your current experience?</h3>
+            <div class="package-choice-grid">
+              <button class="package-choice" type="button" data-choice="beginner">
+                <strong>Complete beginner</strong>
+                <span>I have little or no driving experience</span>
+              </button>
+              <button class="package-choice" type="button" data-choice="experienced">
+                <strong>Some experience</strong>
+                <span>I have driven before or need test preparation</span>
+              </button>
+            </div>
+            <button class="package-back" type="button">← Change learning route</button>
+          </div>
+          <div class="package-result" hidden aria-live="polite">
+            <span class="package-finder-eyebrow">Your recommended route</span>
+            <h3 class="package-result-title"></h3>
+            <p class="package-result-description"></p>
+            <div class="package-result-meta"></div>
+            <ul class="package-result-features"></ul>
+            <div class="package-result-actions">
+              <a class="package-result-link" href="#">Select package</a>
+              <a class="package-custom-link" href="#" target="_blank" rel="noopener">Ask for a custom package</a>
+            </div>
+            <button class="package-conditions-link" type="button">See package conditions</button>
+            <button class="package-restart" type="button">Start again</button>
+          </div>
+          <div class="package-conditions-modal" hidden aria-hidden="true" role="dialog"
+            aria-labelledby="package-conditions-title">
+            <div class="package-conditions-box">
+              <div class="package-conditions-header">
+                <h4 id="package-conditions-title">Package conditions</h4>
+                <button class="package-conditions-close" type="button" aria-label="Close conditions">&times;</button>
+              </div>
+              <div class="package-conditions-body"></div>
+              <button class="package-conditions-understood" type="button">I understand</button>
+            </div>
+          </div>
+        </div>
+        <a class="package-catalog-link" href="components/pages/coursespage.html">View all package details</a>
         <div class="packages-container">
           <div class="package-card" id="packagea">
             <div>
@@ -872,7 +986,8 @@
           </div>
         </div>
       </div>
-      <div class="intensiveheadingdiv">
+      <!-- intensive courses -->
+      <div class="intensiveheadingdiva1">
         <div class="intensiveheading">
           <div class="intensiveheadingtext">
             <h1>Personalised Intensive Driving Programs</h1>
@@ -1130,6 +1245,35 @@
         </div>
       </div>
     </section>
+    <!-- Blog Preview Section -->
+    <section class="blog-preview-section" aria-labelledby="blog-preview-title">
+      <div class="blog-preview-header">
+        <span class="package-finder-eyebrow">Driving advice</span>
+        <h2 id="blog-preview-title">Learn with confidence</h2>
+        <p>Practical guidance from our instructors to help you prepare before your next lesson.</p>
+      </div>
+      <div class="blog-preview-grid">
+        <article class="blog-preview-card">
+          <span class="blog-preview-tag">Getting started</span>
+          <h3>How many driving lessons do I need?</h3>
+          <p>Understand what affects your learning time and how to build a realistic training plan.</p>
+          <a href="components/pages/blog.html#lessons-needed">Read the guide <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="blog-preview-card">
+          <span class="blog-preview-tag">Choosing a course</span>
+          <h3>Standard or intensive lessons?</h3>
+          <p>Compare both learning routes and find the pace that fits your schedule and confidence.</p>
+          <a href="components/pages/blog.html#standard-vs-intensive">Read the guide <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="blog-preview-card">
+          <span class="blog-preview-tag">Test preparation</span>
+          <h3>How to prepare for your practical test</h3>
+          <p>Use this simple checklist to make your final lessons focused and productive.</p>
+          <a href="components/pages/blog.html#test-preparation">Read the guide <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <a class="blog-preview-all" href="components/pages/blog.html">Read all driving tips</a>
+    </section>
     <!-- Video Testimonials Section -->
     <section class="testimonials-section">
   <div class="containerv">
@@ -1233,79 +1377,81 @@
         </div>
       </div>
     </section>
-    <!-- learn to drive section -->
-    <section>
-      <!-- learn to drive -->
-      <div class="learn-to-drive-div">
-        <div class="learn-to-drive-image">
-          <img class="learn-to-drive-img" src="components/assets/learntodrive.webp" alt="Learn to Drive" />
-        </div>
-        <div class="learn-to-drive-text">
-          <h3 style="font-weight: bold">Interested to Learn to Drive?</h3>
-          <p>
-            Learn essential driving skills in a safe and supportive environment
-            with our experienced instructors. Build confidence and competence
-            behind the wheel. Master the fundamentals of driving with
-            personalized instruction tailored to your learning pace. Develop
-            core driving skills through structured lessons designed for new and
-            nervous drivers.
-          </p>
+    <!-- learn to drive carousel -->
+    <section class="learning-carousel-section" aria-labelledby="learning-carousel-title">
+      <div class="learning-carousel-heading">
+        <span>Start your journey</span>
+        <h2 id="learning-carousel-title">Learn to drive with confidence</h2>
+      </div>
+      <div class="learning-carousel" data-learning-carousel>
+        <div class="learning-carousel-track">
+          <article class="learning-slide is-active" data-slide>
+            <div class="learning-slide-image">
+              <img src="components/assets/learntodrive.webp" alt="Learner practising driving with an instructor" />
+            </div>
+            <div class="learning-slide-content">
+              <span class="learning-slide-number">01 / 04</span>
+              <h3>Interested to Learn to Drive?</h3>
+              <p>Learn essential driving skills in a safe and supportive environment with our experienced instructors.
+                Build confidence and competence behind the wheel. Master the fundamentals of driving with personalized
+                instruction tailored to your learning pace. Develop core driving skills through structured lessons
+                designed for new and nervous drivers.</p>
+            </div>
+          </article>
+          <article class="learning-slide" data-slide>
+            <div class="learning-slide-image">
+              <img src="components/assets/learntodriveb.webp" alt="Driving lesson preparing a learner for their licence" />
+            </div>
+            <div class="learning-slide-content">
+              <span class="learning-slide-number">02 / 04</span>
+              <h3>Complete Preparation of Driving License</h3>
+              <p>At GreenPas Driving School, we make getting your driver’s license simple and stress-free. Our
+                experienced instructors guide you from the first day, helping you overcome road fear, practise in real
+                traffic, and master techniques like reverse parking. Whether you’re a beginner or refreshing your
+                skills, we focus on building safe, confident, and responsible drivers ready for any road.</p>
+            </div>
+          </article>
+          <article class="learning-slide" data-slide>
+            <div class="learning-slide-image">
+              <img src="components/assets/learntodrivec.webp" alt="Instructor helping a student build confident driving skills" />
+            </div>
+            <div class="learning-slide-content">
+              <span class="learning-slide-number">03 / 04</span>
+              <h3>Why Choose GreenPas Driving School</h3>
+              <p>Learning to drive is more than just passing a test it’s about gaining the confidence to handle any
+                road situation safely. At GreenPas, our instructors provide hands-on training from day one, focusing on
+                real-world driving experience and practical techniques that matter most. We tailor each session to your
+                comfort level and learning speed, helping you build strong driving habits that last a lifetime.</p>
+            </div>
+          </article>
+          <article class="learning-slide" data-slide>
+            <div class="learning-slide-image">
+              <img src="components/assets/learntodrivea.webp" alt="Confident driver beginning their journey" />
+            </div>
+            <div class="learning-slide-content">
+              <span class="learning-slide-number">04 / 04</span>
+              <h3>Start Your Journey with GreenPas Today</h3>
+              <p>Your road to independence begins here. Whether you’re preparing for your first license or improving
+                your driving skills, GreenPas Driving School is your trusted partner every step of the way. With
+                professional instructors, flexible lessons, and a proven approach to confident driving, we make sure
+                you’re not just ready for the test but you’re ready for the road.</p>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="learn-to-drive-div2">
-        <div class="learn-to-drive-text2">
-          <h3>Complete Preparation of Driving License</h3>
-          <p>
-            At GreenPas Driving School, we make getting your driver’s license
-            simple and stress-free. Our experienced instructors guide you from
-            the first day helping you overcome road fear, practice in real
-            traffic, and master techniques like reverse parking. Whether you’re
-            a beginner or refreshing your skills, we focus on building safe,
-            confident, and responsible drivers ready for any road. Join GreenPas
-            today and start your journey toward driving success!
-          </p>
-        </div>
-        <div class="learn-to-drive-image2">
-          <img class="learn-to-drive-img" src="components/assets/learntodriveb.webp" alt="Learn to Drive" />
-        </div>
-      </div>
-      <div class="learn-to-drive-div3">
-        <div class="learn-to-drive-image3">
-          <img class="learn-to-drive-img" src="components/assets/learntodrivec.webp" alt="Learn to Drive" />
-        </div>
-        <div class="learn-to-drive-text3">
-          <h3 style="font-weight: bold">Why Choose GreenPas Driving School</h3>
-          <p>
-            Learning to drive is more than just passing a test — it’s about
-            gaining the confidence to handle any road situation safely. At
-            GreenPas, our instructors provide hands-on training from day one,
-            focusing on real-world driving experience and practical techniques
-            that matter most. We believe every learner deserves patient
-            guidance, modern training methods, and a friendly environment.
-            That’s why we tailor each session to your comfort level and learning
-            speed, ensuring you build strong driving habits that last a
-            lifetime. Take the wheel with GreenPas Driving School where skill
-            meets safety.
-          </p>
-        </div>
-      </div>
-      <div class="learn-to-drive-div4">
-        <div class="learn-to-drive-text4">
-          <h3>Start Your Journey with GreenPas Today</h3>
-          <p>
-            Your road to independence begins here. Whether you’re preparing for
-            your first license or improving your driving skills, GreenPas
-            Driving School is your trusted partner every step of the way. With
-            professional instructors, flexible lessons, and a proven approach to
-            confident driving, we make sure you’re not just ready for the test —
-            you’re ready for the road. Join hundreds of successful drivers who
-            began their journey with us. Book your first lesson today and drive
-            with confidence, safety, and skill!
-          </p>
-        </div>
-        <div class="learn-to-drive-image4">
-          <img class="learn-to-drive-img" src="components/assets/learntodrivea.webp" alt="Learn to Drive" />
-        </div>
+      <div class="learning-carousel-controls">
+          <button type="button" class="learning-carousel-arrow" data-carousel-prev aria-label="Previous slide">←</button>
+          <div class="learning-carousel-dots" role="tablist" aria-label="Choose a learning information slide">
+            <button type="button" class="learning-carousel-dot is-active" data-slide-to="0" role="tab"
+              aria-label="Show slide 1" aria-selected="true"></button>
+            <button type="button" class="learning-carousel-dot" data-slide-to="1" role="tab"
+              aria-label="Show slide 2" aria-selected="false"></button>
+            <button type="button" class="learning-carousel-dot" data-slide-to="2" role="tab"
+              aria-label="Show slide 3" aria-selected="false"></button>
+            <button type="button" class="learning-carousel-dot" data-slide-to="3" role="tab"
+              aria-label="Show slide 4" aria-selected="false"></button>
+          </div>
+          <button type="button" class="learning-carousel-arrow" data-carousel-next aria-label="Next slide">→</button>
       </div>
     </section>
     <!-- map section -->
@@ -1335,7 +1481,7 @@
         <div class="contact-info">
           <div class="contactbk" id="contactbk">
             <text class="contacttext1">
-              <p class="copyright">© 2023 Green Pass Driving School. All rights reserved.</p>
+              <p class="copyright">© 2026 Green Pass Driving School. All rights reserved.</p>
             </text>
             <div class="chatwithus">
               <div class="social-media">

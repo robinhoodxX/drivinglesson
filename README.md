@@ -17,3 +17,55 @@ Language: JavaScript
 Version Control: Git & GitHub
 
 Check out live Website:  https://drivinglessonsgreen.co.uk/
+
+## Share the Website with npx
+
+You can temporarily share the website with someone over the internet using
+`npx`. This is useful for showing a local version without deploying it.
+
+### Prerequisites
+
+- Install [Node.js](https://nodejs.org/), which includes `npm` and `npx`.
+- Open a terminal in the project folder.
+
+### 1. Start the local website
+
+From the project folder, run:
+
+```bash
+npx serve . -l 3000
+```
+
+If `serve` is not already installed, `npx` may ask for permission to install
+it temporarily. Confirm the prompt, then leave this terminal running.
+
+The website will be available locally at:
+
+```text
+http://localhost:3000
+```
+
+### 2. Create a public link
+
+Open a second terminal and run:
+
+```bash
+npx localtunnel --port 3000
+```
+
+The command will display a public URL similar to:
+
+```text
+https://your-site-name.loca.lt
+```
+
+Send this URL to the person you want to share the website with. They can open
+it from any device with an internet connection.
+
+### 3. Stop sharing
+
+Keep both terminals open while the website is being shared. To stop the
+website and disable the public link, press `Ctrl+C` in both terminals.
+
+The public link is temporary and may change the next time you start
+LocalTunnel.
